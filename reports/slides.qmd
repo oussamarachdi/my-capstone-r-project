@@ -1,0 +1,58 @@
+---
+title: "Entreprises en Tunisie – Synthèse"
+author: "Oussama Rachdi"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    transition: fade
+---
+
+```{r}
+#| label: setup-slides
+#| include: false
+
+source(here::here("R", "01_packages.R"))
+source(here::here("R", "02_load_data.R"))
+source(here::here("R", "03_cleaning_data.R"))
+source(here::here("R", "04_eda.R"))
+source(here::here("R", "05_kpis.R"))
+source(here::here("R", "06_plots.R"))
+```
+
+## Contexte
+
+Source : portail open data tunisien (TN Personnes Morales)
+
+**Objectif :**
+
+- analyser la distribution géographique
+- analyser la structure sectorielle
+- dégager quelques KPIs et insights
+
+## KPIs
+
+```{r}
+#| label: show-kpi
+#| echo: false
+
+kpi_table
+```
+
+## Gouvernorats
+
+```{r}
+#| label: show-gov-plot
+#| echo: false
+
+plot_companies_by_gov
+```
+
+## Secteurs
+
+```{r}
+#| label: show-sector-plot
+#| echo: false
+
+plot_companies_by_sector
+```

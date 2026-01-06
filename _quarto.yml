@@ -1,0 +1,19 @@
+project:
+  type: default
+  output-dir: docs   # HTML générés ici (GitHub-ready)
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true
+    number-sections: true
+  revealjs:
+    theme: simple
+    slide-number: true
+    transition: fade
+
+execute:
+  echo: true
+  warning: false
+  message: false

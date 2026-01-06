@@ -1,0 +1,160 @@
+---
+title: "Analyse des Entreprises en Tunisie"
+author: "Oussama Rachdi"
+format:
+  html:
+    theme: flatly
+    css: custom.css
+    toc: true
+    code-fold: true
+    number-sections: true
+    fig-width: 8
+    fig-height: 5
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# Sourcing de tous les scripts
+source(here::here("R", "01_packages.R"))
+source(here::here("R", "02_load_data.R"))
+source(here::here("R", "03_cleaning_data.R"))
+source(here::here("R", "04_eda.R"))
+source(here::here("R", "05_kpis.R"))
+source(here::here("R", "06_plots.R"))
+```
+
+# Introduction
+
+Dans ce projet, nous analysons la répartition géographique et sectorielle des entreprises tunisiennes (personnes morales), à partir du jeu de données officiel publié sur le portail national des données ouvertes.
+
+L'objectif est de :
+
+- décrire la distribution des entreprises par gouvernorat,
+- analyser la structure sectorielle,
+- calculer quelques indicateurs clés (KPIs),
+- proposer une interprétation en lien avec les réalités économiques régionales.
+
+# Description du jeu de données
+
+Le jeu de données « TN Personnes Morales » recense les entreprises immatriculées en Tunisie. Il contient notamment des informations sur :
+
+- la localisation (gouvernorat, éventuellement délégation / adresse),
+- le secteur ou l'activité principale,
+- la date de création / immatriculation,
+- des informations juridiques (forme, etc. – selon les colonnes disponibles).
+
+```{r}
+#| label: glimpse-data
+#| echo: true
+#| message: false
+
+dplyr::glimpse(companies_raw, width = 80)
+```
+
+# Méthodologie
+
+La démarche suivie est la suivante :
+
+1. **Chargement & nettoyage des données brutes**
+    - standardisation des noms de colonnes,
+    - sélection des variables pertinentes (gouvernorat, secteur, date, etc.),
+    - traitement des valeurs manquantes.
+
+2. **Analyse exploratoire (EDA)**
+    - distributions simples par gouvernorat et par secteur,
+    - tableaux récapitulatifs.
+
+3. **Visualisation**
+    - diagrammes en barres pour comparer les gouvernorats,
+    - top secteurs représentés.
+
+4. **KPIs & interprétation**
+    - nombre total d'entreprises,
+    - diversité géographique et sectorielle,
+    - concentration économique.
+
+# Nettoyage des données
+
+```{r}
+#| label: cleaning-summary
+#| echo: true
+
+companies_clean %>%
+  select(governorate, sector, registration_date) %>%
+  summary()
+```
+
+**Commentaires (à rédiger) :**
+
+- expliquer comment tu as géré les valeurs manquantes,
+- préciser les choix de typage (dates, facteurs, etc.),
+- mentionner les éventuelles limitations (colonnes manquantes, qualité des données).
+
+# Analyse exploratoire (EDA)
+
+## Distribution par gouvernorat
+
+```{r}
+#| label: table-gov
+#| echo: true
+
+companies_by_gov %>%
+  mutate(
+    share = scales::percent(share, accuracy = 0.1)
+  ) %>%
+  head(10)
+```
+
+```{r}
+#| label: plot-gov
+#| fig-cap: "Nombre d'entreprises par gouvernorat."
+
+interactive_gov
+```
+
+
+## Carte Géographique
+
+```{r}
+#| label: plot-map
+#| fig-cap: "Carte des entreprises par gouvernorat."
+#| echo: false
+
+if (!is.null(interactive_map)) {
+  interactive_map
+} else {
+  cat("La carte n'a pas pu être générée (problème de shapefile ou de téléchargement).")
+}
+```
+
+## Distribution par secteur
+
+
+```{r}
+#| label: table-sector
+#| echo: true
+
+companies_by_sector %>%
+  mutate(
+    share = scales::percent(share, accuracy = 0.1)
+  ) %>%
+  head(10)
+```
+
+```{r}
+#| label: plot-sector
+#| fig-cap: "Top 15 secteurs par nombre d'entreprises."
+
+interactive_sector
+```
+
+# KPIs
+
+```{r}
+#| label: kpi-table
+#| fig-cap: "Indicateurs clés sur les entreprises tunisiennes."
+
+kpi_table
+```
