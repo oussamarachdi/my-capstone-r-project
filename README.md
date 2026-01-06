@@ -59,12 +59,42 @@ quarto preview reports/slides.qmd
 **Via RStudio :**
 Cochez la case "Render on Save" en haut de l'éditeur lorsque vous modifiez un fichier `.qmd`.
 
+## Déploiement
+
+Le projet est configuré pour générer les fichiers HTML dans le dossier `docs/` (configuré dans `_quarto.yml`). Cela facilite le déploiement sur plusieurs plateformes.
+
+### Option 1 : Netlify Drop (Le plus simple)
+
+1.  Générez votre rapport (`quarto render`).
+2.  Allez sur [Netlify Drop](https://app.netlify.com/drop).
+3.  Glissez-déposez le dossier `docs/` dans la zone indiquée.
+4.  Votre site est en ligne !
+
+### Option 2 : GitHub Pages
+
+1.  Poussez ce projet sur GitHub.
+2.  Allez dans les **Settings** de votre dépôt -> **Pages**.
+3.  Dans "Build and deployment", choisissez **Source** = `Deploy from a branch`.
+4.  Choisissez la branche `main` et le dossier `/docs`.
+5.  Sauvegardez. Votre site sera accessible à l'adresse `https://votre-user.github.io/votre-repo/`.
+
+### Option 3 : Quarto Publish
+
+Vous pouvez aussi utiliser la commande intégrée pour publier sur Netlify, Vercel ou Quarto Pub :
+
+```bash
+quarto publish netlify
+# ou
+quarto publish vercel
+```
+
 ## Structure du Projet
 
 *   `R/` : Scripts R pour le chargement, nettoyage et visualisation des données.
 *   `data/` : Dossier pour les données brutes (raw) et traitées (processed). **Note:** Les données brutes ne sont pas incluses dans le dépôt git (voir `.gitignore`).
 *   `reports/` : Fichiers Quarto (`.qmd`) et styles CSS.
 *   `outputs/` : Figures et fichiers générés.
+*   `docs/` : Dossier de sortie contenant les fichiers HTML générés pour le déploiement.
 
 ## Auteur
 

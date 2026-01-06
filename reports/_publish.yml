@@ -1,0 +1,8 @@
+- source: slides.qmd
+  quarto-pub:
+    - id: 33da898d-9e19-4c87-8e0e-c15d17438479
+      url: https://oussamarachdi.quarto.pub/entreprises-en-tunisie-–-synthèse
+- source: capstone-report.qmd
+  quarto-pub:
+    - id: a7cd3073-d0e0-4820-b13b-a8a61a3b377e
+      url: https://oussamarachdi.quarto.pub/analyse-des-entreprises-en-tunisie
